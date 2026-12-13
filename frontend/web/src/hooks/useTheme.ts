@@ -1,19 +1,33 @@
+
 import { useCallback, useEffect, useState } from "react";
 
 export type Theme = "light" | "dark";
+export type ThemePreference = "system" | Theme;
 
 const STORAGE_KEY = "gmart-theme";
 
-// Saved choice wins; otherwise follow the device setting.
-const getInitialTheme = (): Theme => {
-  if (typeof window === "undefined") return "light";
+const getInitialPreference = (): ThemePreference => {
+  if (typeof window === "undefined") return "system";
 
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "light" || saved === "dark") return saved;
+
+    if (
+      saved === "system" ||
+      saved === "light" ||
+      saved === "dark"
+    ) {
+      return saved;
+    }
   } catch {
-    // Storage can be blocked; fall through to the device setting.
+    // Use system preference if storage is unavailable.
   }
+
+  return "system";
+};
+
+const getSystemTheme = (): Theme => {
+  if (typeof window === "undefined") return "light";
 
   return window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
@@ -21,22 +35,56 @@ const getInitialTheme = (): Theme => {
 };
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [preference, setPreference] =
+    useState<ThemePreference>(getInitialPreference);
 
+  const [systemTheme, setSystemTheme] =
+    useState<Theme>(getSystemTheme);
+
+  const theme: Theme =
+    preference === "system" ? systemTheme : preference;
+
+  // Listen for changes in the device's appearance setting.
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    document.documentElement.style.colorScheme = theme;
+    const mediaQuery = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    );
+
+    const handleChange = (event: MediaQueryListEvent) => {
+      setSystemTheme(event.matches ? "dark" : "light");
+    };
+
+    setSystemTheme(mediaQuery.matches ? "dark" : "light");
+
+    mediaQuery.addEventListener("change", handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleChange);
+    };
+  }, []);
+
+  // Apply the resolved theme across the entire application.
+  useEffect(() => {
+    const root = document.documentElement;
+
+    root.classList.toggle("dark", theme === "dark");
+    root.style.colorScheme = theme;
 
     try {
-      window.localStorage.setItem(STORAGE_KEY, theme);
+      window.localStorage.setItem(STORAGE_KEY, preference);
     } catch {
       // Ignore storage errors.
     }
-  }, [theme]);
+  }, [theme, preference]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
-  }, []);
+    setPreference(theme === "dark" ? "light" : "dark");
+  }, [theme]);
 
-  return { theme, toggleTheme };
+  return {
+    theme,
+    preference,
+    setPreference,
+    toggleTheme,
+  };
 }

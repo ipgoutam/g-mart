@@ -65,17 +65,17 @@ const MEASUREMENT_UNITS = ["kg", "g", "litre", "ml"];
 
 // Light + dark theme classes (needs Tailwind dark mode set to "class").
 const UI = {
-  page: "bg-[#F7F5EF] dark:bg-[#0B1220]",
-  surface: "bg-white dark:bg-[#162238]",
-  tile: "bg-[#F1F0EB] dark:bg-[#24324D]",
-  text: "text-[#101B2D] dark:text-[#F2EFE6]",
-  muted: "text-gray-500 dark:text-[#9AA3B2]",
-  faint: "text-gray-400 dark:text-[#9AA3B2]",
-  gold: "text-[#8A6D2F] dark:text-[#D6B875]",
-  border: "border-gray-100 dark:border-white/10",
-  field: "border-gray-300 bg-white dark:border-white/15 dark:bg-[#162238]",
+  page: "bg-white dark:bg-black",
+  surface: "bg-white dark:bg-[#111111]",
+  tile: "bg-[#F5F5F5] dark:bg-[#1A1A1A]",
+  text: "text-[#171717] dark:text-white",
+  muted: "text-[#737373] dark:text-[#A3A3A3]",
+  faint: "text-[#A3A3A3] dark:text-[#737373]",
+  gold: "text-[#525252] dark:text-[#D4D4D4]",
+  border: "border-[#E5E5E5] dark:border-[#333333]",
+  field: "border-[#D4D4D4] bg-white dark:border-[#404040] dark:bg-[#111111]",
   active:
-    "border-[#101B2D] bg-[#101B2D] text-white dark:border-[#D6B875] dark:bg-[#D6B875] dark:text-[#101B2D]",
+    "border-[#171717] bg-[#171717] text-white dark:border-white dark:bg-white dark:text-black",
 };
 
 const formatPrice = (value: number) =>
@@ -251,7 +251,7 @@ function ProductCard({ product }: { product: Product }) {
       aria-label={`View details for ${product.name}`}
       onClick={openProductDetails}
       onKeyDown={handleCardKeyDown}
-      className={`group cursor-pointer overflow-hidden rounded-2xl border shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#D6B875] hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#D6B875] ${UI.surface} ${UI.border}`}
+      className={`group cursor-pointer overflow-hidden rounded-2xl border shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#A3A3A3] hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#A3A3A3] ${UI.surface} ${UI.border}`}
     >
       {/* IMAGE */}
 
@@ -414,7 +414,7 @@ function ProductCard({ product }: { product: Product }) {
           {/* ESTIMATED QUANTITY */}
 
           {mode === "amount" && (
-            <div className="mt-2 rounded-xl bg-[#F7F5EF] px-3 py-2 dark:bg-[#0B1220]">
+            <div className="mt-2 rounded-xl bg-[#F5F5F5] px-3 py-2 dark:bg-[#1A1A1A]">
               <p className={`text-xs ${UI.muted}`}>
                 Estimated quantity:
               </p>
@@ -438,7 +438,7 @@ function ProductCard({ product }: { product: Product }) {
               isAdding
             }
             onClick={handleAddToCart}
-            className="mt-4 w-full rounded-xl bg-[#101B2D] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#D6B875] hover:text-[#101B2D] disabled:cursor-not-allowed disabled:bg-gray-400 dark:bg-[#D6B875] dark:text-[#101B2D] dark:hover:bg-white dark:disabled:bg-gray-600 dark:disabled:text-gray-300"
+            className="mt-4 w-full rounded-xl bg-[#171717] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#404040] disabled:cursor-not-allowed disabled:bg-gray-400 dark:bg-white dark:text-black dark:hover:bg-[#E5E5E5] dark:disabled:bg-gray-600 dark:disabled:text-[#525252] dark:text-[#A3A3A3]"
           >
             {isAdding
               ? "Adding..."
@@ -538,8 +538,8 @@ function HeroShowcase({
         }
       `}</style>
 
-      <div className="absolute left-0 top-0 z-30 rounded-full border border-[#D6B875]/30 bg-[#101B2D]/80 px-4 py-1.5">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-[#D6B875] sm:text-xs">
+      <div className="absolute left-0 top-0 z-30 rounded-full border border-[#D4D4D4] bg-white/90 dark:border-[#404040] dark:bg-[#111111]/90 px-4 py-1.5">
+        <span className="text-[10px] font-bold uppercase tracking-widest text-[#525252] dark:text-[#D4D4D4] sm:text-xs">
           Fresh Picks, Just for You
         </span>
       </div>
@@ -548,7 +548,7 @@ function HeroShowcase({
 
       <div className="relative h-[330px] sm:h-[400px]">
         {count === 0 && (
-          <div className="absolute left-1/2 top-1/2 flex h-[250px] w-[180px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl border border-[#D6B875]/30 bg-white/5 text-6xl sm:h-[300px] sm:w-[220px]">
+          <div className="absolute left-1/2 top-1/2 flex h-[250px] w-[180px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl border border-[#D4D4D4] bg-white dark:border-[#404040] dark:bg-[#111111] text-6xl sm:h-[300px] sm:w-[220px]">
             🛍️
           </div>
         )}
@@ -579,7 +579,7 @@ function HeroShowcase({
               }}
             >
               <div
-                className="gmart-float flex h-[250px] flex-col overflow-hidden rounded-3xl border border-[#D6B875]/40 bg-[#F7F5EF] p-2.5 shadow-2xl dark:bg-[#162238] sm:h-[300px]"
+                className="gmart-float flex h-[250px] flex-col overflow-hidden rounded-3xl border border-[#E5E5E5] bg-white p-2.5 shadow-2xl dark:border-[#333333] dark:bg-[#111111] sm:h-[300px]"
                 style={{
                   animation: "gmart-float 4s ease-in-out infinite",
                   animationDelay: `${(index % 3) * 0.6}s`,
@@ -587,7 +587,7 @@ function HeroShowcase({
               >
                 {/* IMAGE */}
 
-                <div className="relative flex h-[55%] shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#EAE7DC] p-3 dark:bg-[#24324D]">
+                <div className="relative flex h-[55%] shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#F5F5F5] p-3 dark:bg-[#1A1A1A]">
                   {product.image_url ? (
                     <img
                       src={product.image_url}
@@ -608,7 +608,7 @@ function HeroShowcase({
                 {/* PRODUCT INFORMATION */}
 
                 <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-2 pb-1 pt-3">
-                  <p className="truncate text-[10px] font-bold uppercase leading-4 tracking-wider text-[#8A6D2F] dark:text-[#D6B875] sm:text-xs">
+                  <p className="truncate text-[10px] font-bold uppercase leading-4 tracking-wider text-[#525252] dark:text-[#D4D4D4] sm:text-xs">
                     {product.category}
                   </p>
 
@@ -645,7 +645,7 @@ function HeroShowcase({
               type="button"
               onClick={() => setActive((value) => value - 1)}
               aria-label="Previous featured product"
-              className="absolute left-0 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#D6B875]/50 bg-[#101B2D]/90 text-2xl text-[#D6B875] transition hover:bg-[#D6B875] hover:text-[#101B2D]"
+              className="absolute left-0 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#A3A3A3] bg-white/95 text-2xl text-[#171717] transition hover:bg-[#171717] hover:text-white dark:border-[#555555] dark:bg-[#111111]/95 dark:text-white dark:hover:bg-white dark:hover:text-black"
             >
               ‹
             </button>
@@ -654,7 +654,7 @@ function HeroShowcase({
               type="button"
               onClick={() => setActive((value) => value + 1)}
               aria-label="Next featured product"
-              className="absolute right-0 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#D6B875]/50 bg-[#101B2D]/90 text-2xl text-[#D6B875] transition hover:bg-[#D6B875] hover:text-[#101B2D]"
+              className="absolute right-0 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#A3A3A3] bg-white/95 text-2xl text-[#171717] transition hover:bg-[#171717] hover:text-white dark:border-[#555555] dark:bg-[#111111]/95 dark:text-white dark:hover:bg-white dark:hover:text-black"
             >
               ›
             </button>
@@ -674,7 +674,7 @@ function HeroShowcase({
               aria-label={`Show featured product ${index + 1}`}
               className={`h-2 rounded-full transition-all duration-300 ${
                 current === index
-                  ? "w-8 bg-[#D6B875]"
+                  ? "w-8 bg-[#171717] dark:bg-white"
                   : "w-2 bg-white/50"
               }`}
             />
@@ -954,21 +954,21 @@ function Home() {
         id="home"
         className="scroll-mt-28 px-3 pb-2 pt-3 sm:px-8 sm:pt-4"
       >
-        <div className="mx-auto max-w-7xl rounded-[28px] bg-[#101B2D] px-5 py-8 text-white dark:bg-[#1B2A44] sm:rounded-[32px] sm:px-12 sm:py-14">
+        <div className="mx-auto max-w-7xl rounded-[28px] bg-[#E5E7EB] px-5 py-8 text-[#171717] dark:bg-[#171717] dark:text-white sm:rounded-[32px] sm:px-12 sm:py-14">
           <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6B875] sm:text-sm">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-300 sm:text-sm">
                 Your neighbourhood store
               </p>
 
               <h1 className="mt-4 font-serif text-4xl font-bold leading-[1.1] sm:text-6xl">
                 Everything You Need,
-                <span className="block text-[#D6B875]">
+                <span className="block text-neutral-900 dark:text-white">
                   Just Around the Corner.
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-lg text-sm leading-7 text-gray-300 sm:text-base">
+              <p className="mt-5 max-w-lg text-sm leading-7 text-neutral-600 dark:text-neutral-300 sm:text-base">
                 Your everyday essentials, snacks, beverages and more.
                 Order online and get everything conveniently.
               </p>
@@ -976,7 +976,7 @@ function Home() {
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#products"
-                  className="inline-flex h-[52px] items-center justify-center rounded-full bg-[#D6B875] px-8 font-bold text-[#101B2D] transition hover:bg-white"
+                  className="inline-flex h-[52px] items-center justify-center rounded-full bg-neutral-900 px-8 font-bold text-white transition hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
                 >
                   Shop Now →
                 </a>
@@ -985,14 +985,14 @@ function Home() {
                   <button
                     type="button"
                     onClick={() => scrollToId("special-offers")}
-                    className="inline-flex h-[52px] items-center justify-center rounded-full border border-[#D6B875] px-8 font-semibold text-white transition hover:bg-[#D6B875] hover:text-[#101B2D]"
+                    className="inline-flex h-[52px] items-center justify-center rounded-full border border-neutral-500 px-8 font-semibold text-neutral-800 transition hover:bg-neutral-200 dark:border-neutral-500 dark:text-white dark:hover:bg-neutral-800"
                   >
                     Today's Deals
                   </button>
                 )}
               </div>
 
-              <p className="mt-5 text-sm text-gray-400">
+              <p className="mt-5 text-sm text-neutral-600 dark:text-neutral-400">
                 Open daily · 7:00 AM – 10:00 PM
               </p>
             </div>
@@ -1030,27 +1030,27 @@ function Home() {
           <button
             type="button"
             onClick={() => scrollToId("special-offers")}
-            className="group relative flex min-h-40 flex-col justify-between overflow-hidden rounded-3xl bg-[#101B2D] p-4 text-left transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:bg-[#1B2A44] sm:min-h-56 sm:p-7"
+            className="group relative flex min-h-40 flex-col justify-between overflow-hidden rounded-3xl bg-[#E5E7EB] p-4 text-left text-[#171717] transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:bg-[#171717] dark:text-white sm:min-h-56 sm:p-7"
           >
-            <div className="absolute -right-5 -top-5 h-24 w-24 rounded-full bg-[#D6B875]/20 transition group-hover:scale-125 sm:h-36 sm:w-36" />
+            <div className="absolute -right-5 -top-5 h-24 w-24 rounded-full bg-black/5 dark:bg-white/10 transition group-hover:scale-125 sm:h-36 sm:w-36" />
 
             <div className="relative">
               <span className="text-3xl sm:text-5xl">🏷️</span>
 
-              <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-[#D6B875] sm:text-xs">
+              <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-[#525252] dark:text-[#D4D4D4] sm:text-xs">
                 Save more today
               </p>
 
-              <h3 className="mt-1 text-base font-bold text-white sm:text-2xl">
+              <h3 className="mt-1 text-base font-bold text-[#171717] dark:text-white sm:text-2xl">
                 Today's Deals
               </h3>
 
-              <p className="mt-2 text-[10px] leading-relaxed text-gray-300 sm:text-sm">
+              <p className="mt-2 text-[10px] leading-relaxed text-[#525252] dark:text-[#A3A3A3] sm:text-sm">
                 Exciting discounts on selected products.
               </p>
             </div>
 
-            <span className="relative mt-4 text-xs font-bold text-[#D6B875] sm:text-sm">
+            <span className="relative mt-4 text-xs font-bold text-[#525252] dark:text-[#D4D4D4] sm:text-sm">
               Explore offers →
             </span>
           </button>
@@ -1060,14 +1060,14 @@ function Home() {
           <button
             type="button"
             onClick={() => scrollToId("recently-added")}
-            className="group relative flex min-h-40 flex-col justify-between overflow-hidden rounded-3xl bg-[#E9E6DA] p-4 text-left transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:bg-[#162238] sm:min-h-56 sm:p-7"
+            className="group relative flex min-h-40 flex-col justify-between overflow-hidden rounded-3xl bg-[#F5F5F5] p-4 text-left transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:bg-[#111111] sm:min-h-56 sm:p-7"
           >
-            <div className="absolute -right-5 -top-5 h-24 w-24 rounded-full bg-[#D6B875]/30 transition group-hover:scale-125 sm:h-36 sm:w-36" />
+            <div className="absolute -right-5 -top-5 h-24 w-24 rounded-full bg-black/5 dark:bg-white/10 transition group-hover:scale-125 sm:h-36 sm:w-36" />
 
             <div className="relative">
               <span className="text-3xl sm:text-5xl">🛍️</span>
 
-              <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-[#8A6D2F] dark:text-[#D6B875] sm:text-xs">
+              <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-[#525252] dark:text-[#D4D4D4] sm:text-xs">
                 Just arrived
               </p>
 
@@ -1075,12 +1075,12 @@ function Home() {
                 Fresh Arrivals
               </h3>
 
-              <p className="mt-2 text-[10px] leading-relaxed text-gray-600 dark:text-[#9AA3B2] sm:text-sm">
+              <p className="mt-2 text-[10px] leading-relaxed text-[#737373] dark:text-[#A3A3A3] sm:text-sm">
                 Check out the latest products at G-MART.
               </p>
             </div>
 
-            <span className="relative mt-4 text-xs font-bold text-[#8A6D2F] dark:text-[#D6B875] sm:text-sm">
+            <span className="relative mt-4 text-xs font-bold text-[#525252] dark:text-[#D4D4D4] sm:text-sm">
               Explore new →
             </span>
           </button>
@@ -1107,7 +1107,7 @@ function Home() {
                 key={category.id}
                 type="button"
                 onClick={() => handleCategoryClick(category.name)}
-                className={`group w-40 min-w-40 flex-shrink-0 overflow-hidden rounded-2xl border text-left transition hover:-translate-y-1 hover:border-[#D6B875] hover:shadow-lg sm:w-48 sm:min-w-48 ${UI.surface} ${UI.border}`}
+                className={`group w-40 min-w-40 flex-shrink-0 overflow-hidden rounded-2xl border text-left transition hover:-translate-y-1 hover:border-[#A3A3A3] hover:shadow-lg sm:w-48 sm:min-w-48 ${UI.surface} ${UI.border}`}
               >
                 <div className={`flex h-28 items-center justify-center ${UI.tile}`}>
                   {category.image_url ? (
@@ -1122,7 +1122,7 @@ function Home() {
                 </div>
 
                 <div className="p-4">
-                  <p className={`font-bold transition group-hover:text-[#8A6D2F] dark:group-hover:text-[#D6B875] ${UI.text}`}>
+                  <p className={`font-bold transition group-hover:text-[#525252] dark:group-hover:text-[#525252] dark:text-[#D4D4D4] ${UI.text}`}>
                     {category.name}
                   </p>
 
@@ -1154,7 +1154,7 @@ function Home() {
               Loading brands...
             </p>
           ) : brands.length === 0 ? (
-            <p className={`rounded-2xl bg-[#F7F5EF] p-8 text-center dark:bg-[#0B1220] ${UI.muted}`}>
+            <p className={`rounded-2xl bg-[#F5F5F5] p-8 text-center dark:bg-[#1A1A1A] ${UI.muted}`}>
               No brands are currently featured.
             </p>
           ) : (
@@ -1164,9 +1164,9 @@ function Home() {
                   key={brand.id}
                   type="button"
                   onClick={() => handleBrandClick(brand.id)}
-                  className={`group flex min-w-36 flex-shrink-0 flex-col items-center rounded-2xl border p-5 transition hover:-translate-y-1 hover:border-[#D6B875] hover:shadow-lg ${UI.surface} ${UI.border}`}
+                  className={`group flex min-w-36 flex-shrink-0 flex-col items-center rounded-2xl border p-5 transition hover:-translate-y-1 hover:border-[#A3A3A3] hover:shadow-lg ${UI.surface} ${UI.border}`}
                 >
-                  <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-[#F7F5EF] dark:bg-[#24324D]">
+                  <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-[#F5F5F5] dark:bg-[#1A1A1A]">
                     {brand.logo_url ? (
                       <img
                         src={brand.logo_url}
@@ -1178,7 +1178,7 @@ function Home() {
                     )}
                   </div>
 
-                  <span className={`mt-3 text-center text-sm font-bold transition group-hover:text-[#8A6D2F] dark:group-hover:text-[#D6B875] ${UI.text}`}>
+                  <span className={`mt-3 text-center text-sm font-bold transition group-hover:text-[#525252] dark:group-hover:text-[#525252] dark:text-[#D4D4D4] ${UI.text}`}>
                     {brand.name}
                   </span>
 
@@ -1298,7 +1298,7 @@ function Home() {
               <button
                 type="button"
                 onClick={handleShowAllProducts}
-                className="rounded-full border border-[#101B2D] px-5 py-2 text-sm font-semibold transition hover:bg-[#101B2D] hover:text-white dark:border-[#D6B875] dark:text-[#D6B875] dark:hover:bg-[#D6B875] dark:hover:text-[#101B2D]"
+                className="rounded-full border border-[#171717] px-5 py-2 text-sm font-semibold transition hover:bg-[#171717] hover:text-white dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-black"
               >
                 Show all products
               </button>
@@ -1350,7 +1350,7 @@ function Home() {
               placeholder="Search products..."
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              className={`w-full max-w-md rounded-full border px-5 py-3 outline-none transition focus:border-[#D6B875] ${UI.field} ${UI.text}`}
+              className={`w-full max-w-md rounded-full border px-5 py-3 outline-none transition focus:border-[#737373] ${UI.field} ${UI.text}`}
             />
           </div>
 
@@ -1358,7 +1358,7 @@ function Home() {
 
           {loading && (
             <div className="py-16 text-center">
-              <div className="mx-auto mb-3 h-9 w-9 animate-spin rounded-full border-4 border-gray-200 border-t-[#D6B875] dark:border-white/10 dark:border-t-[#D6B875]" />
+              <div className="mx-auto mb-3 h-9 w-9 animate-spin rounded-full border-4 border-gray-200 border-t-[#525252] dark:border-white/10 dark:border-t-white" />
               <p className="font-semibold">Loading products...</p>
             </div>
           )}
@@ -1398,30 +1398,30 @@ function Home() {
 
       {/* FOOTER */}
 
-      <footer className="bg-[#101B2D] px-6 py-10 text-white dark:bg-[#070C16]">
+      <footer className="bg-[#E5E7EB] px-6 py-10 text-[#171717] dark:bg-[#111111] dark:text-white">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 md:flex-row">
           <div>
             <h2 className="font-serif text-2xl font-bold">
-              G-<span className="text-[#D6B875]">MART</span>
+              G-<span className="text-[#525252] dark:text-[#D4D4D4]">MART</span>
             </h2>
 
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-[#737373] dark:text-[#A3A3A3]">
               Your everyday shopping destination.
             </p>
           </div>
 
           <div>
-            <p className="font-semibold text-[#D6B875]">
+            <p className="font-semibold text-[#525252] dark:text-[#D4D4D4]">
               Store Hours
             </p>
 
-            <p className="mt-2 text-sm text-gray-300">
+            <p className="mt-2 text-sm text-[#525252] dark:text-[#A3A3A3]">
               Every day: 7:00 AM – 10:00 PM
             </p>
           </div>
         </div>
 
-        <div className="mx-auto mt-8 max-w-7xl border-t border-gray-700 pt-5 text-center text-sm text-gray-400">
+        <div className="mx-auto mt-8 max-w-7xl border-t border-[#D4D4D4] dark:border-[#404040] pt-5 text-center text-sm text-[#737373] dark:text-[#A3A3A3]">
           © 2026 G-MART. All rights reserved.
         </div>
       </footer>

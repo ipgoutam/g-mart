@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import {
   NavLink,
@@ -14,8 +15,6 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  Moon,
-  Sun,
   Package,
   RotateCcw,
   Settings,
@@ -28,6 +27,8 @@ import {
   UserRound,
   Eye,
   Star,
+  Sun,
+  Moon,
 } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
@@ -205,8 +206,7 @@ const sectionRoutes: Record<string, string> = {
 
 function AdminLayout() {
   const { user, loading, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
-  const isDark = theme === "dark";
+  const { preference, setPreference } = useTheme();
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -428,11 +428,11 @@ function AdminLayout() {
     !["admin", "super_admin"].includes(user.role)
   ) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F5EF] dark:bg-[#0E1A2B]">
+      <div className="flex min-h-screen items-center justify-center bg-white dark:bg-black">
         <div className="text-center">
-          <div className="mx-auto mb-3 h-10 w-10 animate-spin rounded-full border-4 border-gray-200 dark:border-slate-700 border-t-[#D6B875]" />
+          <div className="mx-auto mb-3 h-10 w-10 animate-spin rounded-full border-4 border-neutral-200 dark:border-neutral-700 border-t-neutral-900 dark:border-t-white" />
 
-          <p className="text-sm text-gray-600 dark:text-slate-300">
+          <p className="text-sm text-gray-600 dark:text-neutral-300">
             Loading admin panel...
           </p>
         </div>
@@ -446,25 +446,25 @@ function AdminLayout() {
 
   if (!hasAnyPermission) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F5EF] dark:bg-[#0E1A2B] px-4">
-        <div className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-800 p-8 text-center shadow-sm">
+      <div className="flex min-h-screen items-center justify-center bg-white dark:bg-black px-4">
+        <div className="w-full max-w-md rounded-2xl bg-white dark:bg-neutral-900 p-8 text-center shadow-sm">
           <ShieldCheck
             size={42}
-            className="mx-auto mb-4 text-[#D6B875]"
+            className="mx-auto mb-4 text-neutral-900 dark:text-white"
           />
 
-          <h1 className="mb-2 text-xl font-bold text-[#101B2D] dark:text-slate-100">
+          <h1 className="mb-2 text-xl font-bold text-neutral-900 dark:text-white">
             No Admin Access
           </h1>
 
-          <p className="text-sm leading-6 text-gray-600 dark:text-slate-300">
+          <p className="text-sm leading-6 text-gray-600 dark:text-neutral-300">
             You currently do not have permission to access any admin
             sections. Please contact your Super Admin to request access.
           </p>
 
           <button
             onClick={handleLogout}
-            className="mt-6 rounded-lg bg-[#101B2D] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#1C2B42]"
+            className="mt-6 rounded-lg bg-neutral-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-neutral-700 dark:bg-white dark:text-black dark:hover:bg-neutral-200"
           >
             Log Out
           </button>
@@ -479,11 +479,11 @@ function AdminLayout() {
 
   if (!currentSectionAllowed && firstAllowedPath) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F5EF] dark:bg-[#0E1A2B]">
+      <div className="flex min-h-screen items-center justify-center bg-white dark:bg-black">
         <div className="text-center">
-          <div className="mx-auto mb-3 h-10 w-10 animate-spin rounded-full border-4 border-gray-200 dark:border-slate-700 border-t-[#D6B875]" />
+          <div className="mx-auto mb-3 h-10 w-10 animate-spin rounded-full border-4 border-neutral-200 dark:border-neutral-700 border-t-neutral-900 dark:border-t-white" />
 
-          <p className="text-sm text-gray-600 dark:text-slate-300">
+          <p className="text-sm text-gray-600 dark:text-neutral-300">
             Redirecting...
           </p>
         </div>
@@ -499,7 +499,7 @@ function AdminLayout() {
     <Menu
       size={size}
       strokeWidth={2}
-      className="text-[#D6B875]"
+      className="text-neutral-900 dark:text-white"
     />
   );
 
@@ -508,11 +508,11 @@ function AdminLayout() {
   // --------------------------------------------------
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#101B2D] text-white">
+    <div className="flex h-full flex-col bg-white text-neutral-900 dark:bg-black dark:text-white">
 
       {/* BRAND LOGO */}
 
-      <div className="border-b border-white/10 px-5 py-6">
+      <div className="border-b border-neutral-200 dark:border-neutral-800 px-5 py-6">
         <div className="flex flex-col items-start gap-2">
           <img
             src={gmartLogo}
@@ -520,7 +520,7 @@ function AdminLayout() {
             className="h-10 w-auto max-w-[140px] object-contain"
           />
 
-          <span className="text-xs font-bold tracking-[0.2em] text-[#D6B875]">
+          <span className="text-xs font-bold tracking-[0.2em] text-neutral-900 dark:text-white">
             ADMIN MENU
           </span>
         </div>
@@ -531,7 +531,7 @@ function AdminLayout() {
       <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
         {visibleNavigationGroups.map((group) => (
           <div key={group.title}>
-            <p className="mb-3 px-3 text-[10px] font-bold tracking-widest text-[#D6B875]">
+            <p className="mb-3 px-3 text-[10px] font-bold tracking-widest text-neutral-900 dark:text-white">
               {group.title}
             </p>
 
@@ -547,8 +547,8 @@ function AdminLayout() {
                     className={({ isActive }) =>
                       `flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition-all duration-200 ${
                         isActive
-                          ? "bg-[#D6B875] font-bold text-[#101B2D] shadow-md"
-                          : "text-gray-300 hover:bg-[#1C2B42] hover:text-white"
+                          ? "bg-neutral-200 font-bold text-neutral-900 shadow-sm dark:bg-neutral-800 dark:text-white"
+                          : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
                       }`
                     }
                   >
@@ -558,7 +558,7 @@ function AdminLayout() {
                 ) : (
                   <div
                     key={item.path}
-                    className="flex cursor-not-allowed items-center justify-between rounded-lg px-3 py-3 text-sm text-gray-500 dark:text-slate-400"
+                    className="flex cursor-not-allowed items-center justify-between rounded-lg px-3 py-3 text-sm text-neutral-500 dark:text-neutral-400"
                     title="Coming soon"
                   >
                     <span className="flex items-center gap-3">
@@ -579,14 +579,14 @@ function AdminLayout() {
         {/* CUSTOMER VIEW */}
 
         <div>
-          <p className="mb-3 px-3 text-[10px] font-bold tracking-widest text-[#D6B875]">
+          <p className="mb-3 px-3 text-[10px] font-bold tracking-widest text-neutral-900 dark:text-white">
             CUSTOMER VIEW
           </p>
 
           <button
             type="button"
             onClick={openCustomerView}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-gray-300 dark:text-slate-500 transition-all duration-200 hover:bg-[#1C2B42] hover:text-white"
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-neutral-700 dark:text-neutral-300 transition-all duration-200 hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-white"
           >
             <Eye size={19} strokeWidth={1.9} />
             <span>View Customer Homepage</span>
@@ -596,9 +596,9 @@ function AdminLayout() {
 
       {/* ADMIN PROFILE */}
 
-      <div className="border-t border-white/10 p-4">
+      <div className="border-t border-neutral-200 dark:border-neutral-800 p-4">
         <div className="mb-4 flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D6B875] font-bold text-[#101B2D] dark:text-slate-100">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 font-bold text-neutral-900 dark:bg-neutral-800 dark:text-white">
             {user.full_name?.charAt(0)?.toUpperCase() || "A"}
           </div>
 
@@ -607,7 +607,7 @@ function AdminLayout() {
               {user.full_name}
             </p>
 
-            <p className="text-xs capitalize text-gray-400 dark:text-slate-500">
+            <p className="text-xs capitalize text-neutral-500 dark:text-neutral-400">
               {user.role.replace("_", " ")}
             </p>
           </div>
@@ -616,7 +616,7 @@ function AdminLayout() {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/20 px-3 py-2.5 text-sm font-semibold text-gray-300 dark:text-slate-500 transition hover:border-red-400 hover:bg-red-500/10 hover:text-red-400"
+          className="flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 dark:border-neutral-700 px-3 py-2.5 text-sm font-semibold text-neutral-700 dark:text-neutral-300 transition hover:border-red-400 hover:bg-red-500/10 hover:text-red-400"
         >
           <LogOut size={17} />
           Logout
@@ -630,48 +630,48 @@ function AdminLayout() {
   // --------------------------------------------------
 
   return (
-    <div className="admin-theme-scope min-h-screen bg-[#F7F5EF] dark:bg-[#0E1A2B] text-[#101B2D] dark:text-slate-100 transition-colors duration-200">
+    <div className="admin-theme-scope min-h-screen bg-white text-neutral-900 transition-colors duration-200 dark:bg-black dark:text-white">
       <style>{`
         .dark .admin-theme-scope input:not([type="checkbox"]):not([type="radio"]),
         .dark .admin-theme-scope textarea,
         .dark .admin-theme-scope select {
-          background-color: #1e293b !important;
-          color: #f1f5f9 !important;
-          border-color: #475569 !important;
+          background-color: #171717 !important;
+          color: #ffffff !important;
+          border-color: #404040 !important;
           color-scheme: dark;
         }
         .dark .admin-theme-scope input::placeholder,
         .dark .admin-theme-scope textarea::placeholder {
-          color: #94a3b8 !important;
+          color: #a3a3a3 !important;
           opacity: 1;
         }
         .dark .admin-theme-scope select option {
-          background-color: #1e293b;
-          color: #f1f5f9;
+          background-color: #171717;
+          color: #ffffff;
         }
         .dark .admin-theme-scope input:disabled,
         .dark .admin-theme-scope textarea:disabled,
         .dark .admin-theme-scope select:disabled {
-          background-color: #334155 !important;
-          color: #cbd5e1 !important;
+          background-color: #262626 !important;
+          color: #d4d4d4 !important;
           opacity: 1;
         }
         .dark .admin-theme-scope input[type="checkbox"],
         .dark .admin-theme-scope input[type="radio"] {
-          accent-color: #d6b875;
+          accent-color: #ffffff;
         }
         .dark .admin-theme-scope input:-webkit-autofill,
         .dark .admin-theme-scope input:-webkit-autofill:hover,
         .dark .admin-theme-scope input:-webkit-autofill:focus {
-          -webkit-text-fill-color: #f1f5f9 !important;
-          box-shadow: 0 0 0 1000px #1e293b inset !important;
+          -webkit-text-fill-color: #ffffff !important;
+          box-shadow: 0 0 0 1000px #171717 inset !important;
           transition: background-color 9999s ease-out 0s;
         }
       `}</style>
 
       {/* ADMIN HEADER */}
 
-      <header className="relative z-40 bg-[#101B2D] text-white shadow-md">
+      <header className="relative z-40 border-b border-neutral-200 bg-white text-neutral-900 shadow-sm dark:border-neutral-800 dark:bg-black dark:text-white">
         <nav className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-8 sm:py-4">
 
           {/* HAMBURGER + LOGO */}
@@ -682,7 +682,7 @@ function AdminLayout() {
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open admin sidebar"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D6B875]/40 bg-[#1C2B42] transition hover:bg-[#2b3b54] sm:h-10 sm:w-10"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neutral-300 dark:border-neutral-700 bg-neutral-100 transition hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 sm:h-10 sm:w-10"
             >
               <span className="sm:hidden">
                 <MenuIcon size={19} />
@@ -721,12 +721,12 @@ function AdminLayout() {
                     ? `, ${unreadCount} unread`
                     : ""
                 }`}
-                className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#D6B875]/30 bg-[#1C2B42] text-[#D6B875] transition hover:bg-[#2b3b54] sm:h-10 sm:w-10"
+                className="relative flex h-9 w-9 items-center justify-center rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-100 text-neutral-900 transition hover:bg-neutral-200 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800 sm:h-10 sm:w-10"
               >
                 <Bell size={19} />
 
                 {unreadCount > 0 && (
-                  <span className="absolute -right-1 -top-1 flex min-h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-[#101B2D] bg-red-500 px-1 text-[9px] font-bold leading-none text-white">
+                  <span className="absolute -right-1 -top-1 flex min-h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white dark:border-black bg-red-500 px-1 text-[9px] font-bold leading-none text-white">
                     {unreadCount > 99 ? "99+" : unreadCount}
                   </span>
                 )}
@@ -737,21 +737,23 @@ function AdminLayout() {
 
             <button
               type="button"
-              onClick={toggleTheme}
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              title={isDark ? "Light mode" : "Dark mode"}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1C2B42] text-white transition hover:bg-[#D6B875] hover:text-[#101B2D] sm:h-10 sm:w-10"
+              onClick={() =>
+                setPreference(
+                  preference === "dark" ? "light" : "dark"
+                )
+              }
+              aria-label={`Switch to ${
+                preference === "dark" ? "light" : "dark"
+              } mode`}
+              title={`Switch to ${
+                preference === "dark" ? "Light" : "Dark"
+              } Mode`}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-neutral-100 text-neutral-900 transition-all duration-200 hover:bg-neutral-200 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800 sm:h-10 sm:w-10"
             >
-              {isDark ? (
-                <>
-                  <Sun size={17} className="sm:hidden" />
-                  <Sun size={20} className="hidden sm:block" />
-                </>
+              {preference === "dark" ? (
+                <Sun size={19} />
               ) : (
-                <>
-                  <Moon size={17} className="sm:hidden" />
-                  <Moon size={20} className="hidden sm:block" />
-                </>
+                <Moon size={19} />
               )}
             </button>
 
@@ -763,20 +765,20 @@ function AdminLayout() {
                 onClick={() => setProfileMenuOpen((prev) => !prev)}
                 aria-label="Admin profile"
                 aria-expanded={profileMenuOpen}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D6B875]/40 bg-[#D6B875] text-[#101B2D] dark:text-slate-100 transition hover:scale-105 sm:h-10 sm:w-10"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-200 text-neutral-900 dark:bg-neutral-800 dark:text-white transition hover:scale-105 sm:h-10 sm:w-10"
               >
                 <UserRound size={20} />
               </button>
 
               {profileMenuOpen && (
-                <div className="absolute right-0 top-12 z-[100] w-60 overflow-hidden rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[#101B2D] dark:text-slate-100 shadow-xl">
+                <div className="absolute right-0 top-12 z-[100] w-60 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white text-neutral-900 dark:bg-neutral-900 dark:text-white shadow-xl">
 
-                  <div className="border-b border-gray-100 dark:border-slate-700 px-4 py-4">
+                  <div className="border-b border-neutral-200 dark:border-neutral-700 px-4 py-4">
                     <p className="truncate text-sm font-bold">
                       {user.full_name}
                     </p>
 
-                    <p className="mt-1 text-xs capitalize text-gray-500 dark:text-slate-400">
+                    <p className="mt-1 text-xs capitalize text-neutral-500 dark:text-neutral-400">
                       {user.role.replace("_", " ")}
                     </p>
                   </div>
@@ -787,7 +789,7 @@ function AdminLayout() {
                       setProfileMenuOpen(false);
                       handleLogout();
                     }}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-red-600 dark:text-red-300 dark:text-red-300 transition hover:bg-red-50"
+                    className="flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-red-600 dark:text-red-400 transition hover:bg-red-50"
                   >
                     <LogOut size={17} />
                     Logout
@@ -811,7 +813,7 @@ function AdminLayout() {
         type="button"
         onClick={() => setSidebarOpen(true)}
         aria-label="Open admin sidebar"
-        className={`fixed left-4 top-4 z-[60] flex h-12 w-12 items-center justify-center rounded-xl border border-[#D6B875]/40 bg-[#101B2D] shadow-xl transition-all duration-300 ease-out hover:scale-105 hover:bg-[#1C2B42] ${
+        className={`fixed left-4 top-4 z-[60] flex h-12 w-12 items-center justify-center rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-black shadow-xl transition-all duration-300 ease-out hover:scale-105 hover:bg-neutral-100 dark:hover:bg-neutral-800 ${
           showFloatingMenu && !sidebarOpen
             ? "translate-y-0 scale-100 opacity-100"
             : "-translate-y-5 scale-75 pointer-events-none opacity-0"

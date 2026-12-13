@@ -1,43 +1,30 @@
+
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-navy: #101B2D;
-  --color-navy-secondary: #1C2B42;
-  --color-champagne: #D6B875;
-  --color-ivory: #F7F5EF;
+  --color-primary: #171717;
+  --color-primary-hover: #333333;
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-muted: #F5F5F5;
+  --color-border: #E5E5E5;
+  --color-text: #171717;
+  --color-text-secondary: #737373;
+
   --font-sans: "Inter", sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-}
+.dark {
+  color-scheme: dark;
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  font-family: "Inter", sans-serif;
-}
-
-button,
-a {
-  cursor: pointer;
-}
-.form-input {
-  width: 100%;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  padding: 10px 12px;
-  outline: none;
-  background: white;
-}
-
-.form-input:focus {
-  border-color: #d6b875;
-  box-shadow: 0 0 0 2px rgba(214, 184, 117, 0.15);
+  --color-primary: #FFFFFF;
+  --color-primary-hover: #E5E5E5;
+  --color-background: #000000;
+  --color-surface: #111111;
+  --color-muted: #1A1A1A;
+  --color-border: #333333;
+  --color-text: #FFFFFF;
+  --color-text-secondary: #A3A3A3;
 }

@@ -3,8 +3,6 @@ import {
   Bell,
   Check,
   Clock3,
-  Moon,
-  Sun,
   CreditCard,
   LayoutDashboard,
   LogOut,
@@ -14,6 +12,8 @@ import {
   RefreshCw,
   Search,
   ShoppingCart,
+  Sun,
+  Moon,
   Tag,
   UserRound,
   X,
@@ -140,8 +140,7 @@ function matchesSearch(
 function CustomerLayout() {
   const { user, logout } = useAuth();
   const { cartCount } = useCart();
-  const { theme, toggleTheme } = useTheme();
-  const isDark = theme === "dark";
+  const { theme, setPreference } = useTheme();
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -241,7 +240,6 @@ function CustomerLayout() {
 
       const responseData = notificationResponse.data;
 
-      // Supports either a direct array or a wrapped response.
       const notificationList: NotificationItem[] = Array.isArray(responseData)
         ? responseData
         : responseData.notifications ||
@@ -266,8 +264,6 @@ function CustomerLayout() {
     }
   };
 
-  // Load when user logs in and refresh every 30 seconds.
-
   useEffect(() => {
     if (!user) {
       setNotifications([]);
@@ -286,8 +282,6 @@ function CustomerLayout() {
       window.clearInterval(interval);
     };
   }, [user?.id]);
-
-  // Refresh notifications when the page changes.
 
   useEffect(() => {
     if (user) {
@@ -469,9 +463,9 @@ function CustomerLayout() {
     };
   }, [searchOpen, searchFocused]);
 
-// --------------------------------------------------
-// RESPONSIVE NOTIFICATION DROPDOWN POSITION
-// --------------------------------------------------
+  // --------------------------------------------------
+  // RESPONSIVE NOTIFICATION DROPDOWN POSITION
+  // --------------------------------------------------
 
   useEffect(() => {
     if (!notificationOpen) return;
@@ -556,8 +550,6 @@ function CustomerLayout() {
     setSidebarOpen(false);
   }, [location.pathname, location.hash]);
 
-
-  // Scroll to homepage sections after navigation from any page.
   useEffect(() => {
     if (location.pathname !== "/" || !location.hash) return;
 
@@ -676,7 +668,11 @@ function CustomerLayout() {
   // --------------------------------------------------
 
   const MenuIcon = () => (
-    <Menu size={23} strokeWidth={2} className="text-[#D6B875]" />
+    <Menu
+      size={23}
+      strokeWidth={2}
+      className="text-neutral-800 dark:text-white"
+    />
   );
 
   // --------------------------------------------------
@@ -684,35 +680,24 @@ function CustomerLayout() {
   // --------------------------------------------------
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#101B2D] text-white">
-      <div className="border-b border-white/10 px-5 py-6">
-        {/* <h1 className="text-2xl font-black tracking-wider text-[#D6B875]"> */}
-          {/* <img
-          src="/src/assets/gmart-logo-header.png"
-          alt="G-Mart"
-          className="h-10 w-auto max-w-[140px] object-contain"
-        />
-        </h1>
-
-        <p className="mt-1 text-xs tracking-widest text-gray-300">
-             MENU
-        </p> */}
+    <div className="flex h-full flex-col bg-white text-neutral-900 dark:bg-[#111111] dark:text-white">
+      <div className="border-b border-neutral-200 dark:border-white/10 px-5 py-6">
         <div className="flex flex-col items-start gap-2">
-  <img
-    src={gmartLogo}
-    alt="G-Mart"
-    className="h-10 w-auto max-w-[140px] object-contain"
-  />
+          <img
+            src={gmartLogo}
+            alt="G-Mart"
+            className="h-10 w-auto max-w-[140px] object-contain"
+          />
 
-  <span className="text-xs font-bold tracking-[0.2em] text-[#D6B875]">
-    CUSTOMER MENU
-  </span>
-</div>
+          <span className="text-xs font-bold tracking-[0.2em] text-neutral-700 dark:text-neutral-200">
+            CUSTOMER MENU
+          </span>
+        </div>
       </div>
 
       <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
         <div>
-          <p className="mb-3 px-3 text-[10px] font-bold tracking-widest text-[#D6B875]">
+          <p className="mb-3 px-3 text-[10px] font-bold tracking-widest text-neutral-700 dark:text-neutral-200">
             SHOPPING
           </p>
 
@@ -723,8 +708,8 @@ function CustomerLayout() {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
                   isActive
-                    ? "bg-[#D6B875] font-bold text-[#101B2D]"
-                    : "text-gray-300 hover:bg-[#1C2B42] hover:text-white"
+                    ? "bg-neutral-900 font-bold text-white dark:bg-white dark:text-black"
+                    : "text-neutral-600 hover:bg-neutral-100 hover:text-black dark:text-gray-300 dark:hover:bg-[#222222] dark:hover:text-white"
                 }`
               }
             >
@@ -734,7 +719,7 @@ function CustomerLayout() {
 
             <Link
               to="/#categories"
-              className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-gray-300 transition hover:bg-[#1C2B42] hover:text-white"
+              className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-neutral-600 transition hover:bg-neutral-100 hover:text-black dark:text-gray-300 dark:hover:bg-[#222222] dark:hover:text-white"
             >
               <Tag size={18} />
               Categories
@@ -742,7 +727,7 @@ function CustomerLayout() {
 
             <Link
               to="/#products"
-              className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-gray-300 transition hover:bg-[#1C2B42] hover:text-white"
+              className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-neutral-600 transition hover:bg-neutral-100 hover:text-black dark:text-gray-300 dark:hover:bg-[#222222] dark:hover:text-white"
             >
               <Package size={18} />
               Products
@@ -753,8 +738,8 @@ function CustomerLayout() {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
                   isActive
-                    ? "bg-[#D6B875] font-bold text-[#101B2D]"
-                    : "text-gray-300 hover:bg-[#1C2B42] hover:text-white"
+                    ? "bg-neutral-900 font-bold text-white dark:bg-white dark:text-black"
+                    : "text-neutral-600 hover:bg-neutral-100 hover:text-black dark:text-gray-300 dark:hover:bg-[#222222] dark:hover:text-white"
                 }`
               }
             >
@@ -767,8 +752,8 @@ function CustomerLayout() {
               className={({ isActive }) =>
                 `flex items-center justify-between rounded-lg px-3 py-3 text-sm transition ${
                   isActive
-                    ? "bg-[#D6B875] font-bold text-[#101B2D]"
-                    : "text-gray-300 hover:bg-[#1C2B42] hover:text-white"
+                    ? "bg-neutral-900 font-bold text-white dark:bg-white dark:text-black"
+                    : "text-neutral-600 hover:bg-neutral-100 hover:text-black dark:text-gray-300 dark:hover:bg-[#222222] dark:hover:text-white"
                 }`
               }
             >
@@ -785,7 +770,7 @@ function CustomerLayout() {
         </div>
 
         <div>
-          <p className="mb-3 px-3 text-[10px] font-bold tracking-widest text-[#D6B875]">
+          <p className="mb-3 px-3 text-[10px] font-bold tracking-widest text-neutral-700 dark:text-neutral-200">
             MY ACCOUNT
           </p>
 
@@ -796,8 +781,8 @@ function CustomerLayout() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
                     isActive
-                      ? "bg-[#D6B875] font-bold text-[#101B2D]"
-                      : "text-gray-300 hover:bg-[#1C2B42] hover:text-white"
+                      ? "bg-neutral-900 font-bold text-white dark:bg-white dark:text-black"
+                      : "text-neutral-600 hover:bg-neutral-100 hover:text-black dark:text-gray-300 dark:hover:bg-[#222222] dark:hover:text-white"
                   }`
                 }
               >
@@ -810,7 +795,7 @@ function CustomerLayout() {
                   setSidebarOpen(false);
                   navigate("/login");
                 }}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-gray-300 transition hover:bg-[#1C2B42] hover:text-white"
+                className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-neutral-600 transition hover:bg-neutral-100 hover:text-black dark:text-gray-300 dark:hover:bg-[#222222] dark:hover:text-white"
               >
                 <span className="text-lg"><ClipboardList size={18} /></span>
                 My Orders
@@ -822,8 +807,8 @@ function CustomerLayout() {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
                   isActive
-                    ? "bg-[#D6B875] font-bold text-[#101B2D]"
-                    : "text-gray-300 hover:bg-[#1C2B42] hover:text-white"
+                    ? "bg-neutral-900 font-bold text-white dark:bg-white dark:text-black"
+                    : "text-neutral-600 hover:bg-neutral-100 hover:text-black dark:text-gray-300 dark:hover:bg-[#222222] dark:hover:text-white"
                 }`
               }
             >
@@ -836,8 +821,8 @@ function CustomerLayout() {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${
                   isActive
-                    ? "bg-[#D6B875] font-bold text-[#101B2D]"
-                    : "text-gray-300 hover:bg-[#1C2B42] hover:text-white"
+                    ? "bg-neutral-900 font-bold text-white dark:bg-white dark:text-black"
+                    : "text-neutral-600 hover:bg-neutral-100 hover:text-black dark:text-gray-300 dark:hover:bg-[#222222] dark:hover:text-white"
                 }`
               }
             >
@@ -851,8 +836,8 @@ function CustomerLayout() {
               className={({ isActive }) =>
                 `flex items-center justify-between rounded-lg px-3 py-3 text-sm transition ${
                   isActive
-                    ? "bg-[#D6B875] font-bold text-[#101B2D]"
-                    : "text-gray-300 hover:bg-[#1C2B42] hover:text-white"
+                    ? "bg-neutral-900 font-bold text-white dark:bg-white dark:text-black"
+                    : "text-neutral-600 hover:bg-neutral-100 hover:text-black dark:text-gray-300 dark:hover:bg-[#222222] dark:hover:text-white"
                 }`
               }
             >
@@ -872,14 +857,14 @@ function CustomerLayout() {
 
         {user && ["admin", "super_admin"].includes(user.role) && (
           <div>
-            <p className="mb-3 px-3 text-[10px] font-bold tracking-widest text-[#D6B875]">
+            <p className="mb-3 px-3 text-[10px] font-bold tracking-widest text-neutral-700 dark:text-neutral-200">
               ADMINISTRATION
             </p>
 
             <Link
               to="/admin"
               onClick={() => setSidebarOpen(false)}
-              className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-gray-300 transition hover:bg-[#1C2B42] hover:text-white"
+              className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-neutral-600 transition hover:bg-neutral-100 hover:text-black dark:text-gray-300 dark:hover:bg-[#222222] dark:hover:text-white"
             >
               <span className="text-lg"><LayoutDashboard size={18} /></span>
               Admin Dashboard
@@ -888,11 +873,11 @@ function CustomerLayout() {
         )}
       </nav>
 
-      <div className="border-t border-white/10 p-4">
+      <div className="border-t border-neutral-200 dark:border-white/10 p-4">
         {user ? (
           <>
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D6B875] font-bold text-[#101B2D]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-900 font-bold text-white dark:bg-white dark:text-black">
                 {user.full_name?.charAt(0)?.toUpperCase() || "U"}
               </div>
 
@@ -918,7 +903,7 @@ function CustomerLayout() {
           <Link
             to="/login"
             onClick={() => setSidebarOpen(false)}
-            className="block w-full rounded-lg bg-[#D6B875] px-3 py-2.5 text-center text-sm font-bold text-[#101B2D] transition hover:bg-white"
+            className="block w-full rounded-lg bg-neutral-900 px-3 py-2.5 text-center text-sm font-bold text-white transition hover:bg-neutral-700 dark:bg-white dark:text-black dark:hover:bg-neutral-200"
           >
             Login / Register
           </Link>
@@ -932,67 +917,149 @@ function CustomerLayout() {
   // --------------------------------------------------
 
   return (
-    <div className="min-h-screen bg-[#F7F5EF] dark:bg-[#0E1A2B] dark:text-white">
+    <div className="min-h-screen bg-white text-neutral-900 dark:bg-black dark:text-white">
       <style>{`
-        @keyframes gmart-sparkle-flight {
-          0% {
-            transform: translate3d(0, 0, 0) scale(1);
-            opacity: 1;
-          }
-          45% {
-            transform: translate3d(
-              calc(var(--fly-x) * 0.55),
-              calc(var(--fly-y) * 0.55 - 35px),
-              0
-            ) scale(1.35);
-            opacity: 1;
-          }
-          100% {
-            transform: translate3d(var(--fly-x), var(--fly-y), 0) scale(0.25);
-            opacity: 0;
-          }
-        }
 
-        @keyframes gmart-cart-bounce {
-          0%, 100% { transform: scale(1); }
-          35% { transform: scale(1.3) rotate(-8deg); }
-          70% { transform: scale(0.92) rotate(5deg); }
-        }
+@property --gmart-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
 
-        @keyframes gmart-toast-in {
-          from { opacity: 0; transform: translateX(30px); }
-          to { opacity: 1; transform: translateX(0); }
-        }
+@keyframes gmart-border-round {
+  to {
+    --gmart-angle: 360deg;
+  }
+}
 
-        @keyframes gmart-toast-progress {
-          from { transform: scaleX(1); }
-          to { transform: scaleX(0); }
-        }
+/* SHARED ANIMATED RED BORDER */
 
-        .gmart-sparkle-flight {
-          animation: gmart-sparkle-flight 650ms cubic-bezier(.2,.8,.3,1) forwards;
-        }
+.gmart-nav-link,
+.gmart-header-icon {
+  position: relative;
+  isolation: isolate;
+}
 
-        .gmart-cart-bounce {
-          animation: gmart-cart-bounce 450ms ease;
-        }
+.gmart-nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  color: inherit;
+  background: transparent;
+}
 
-        .gmart-toast-in {
-          animation: gmart-toast-in 300ms ease-out;
-        }
+/* NAVIGATION BORDER */
 
-        @media (prefers-reduced-motion: reduce) {
-          .gmart-sparkle-flight,
-          .gmart-cart-bounce,
-          .gmart-toast-in {
-            animation-duration: 1ms;
-          }
-        }
+.gmart-nav-link::before,
+.gmart-header-icon::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--gmart-angle),
+    transparent 0deg,
+    transparent 105deg,
+    #ef4444 145deg,
+    #ff7777 180deg,
+    #ef4444 215deg,
+    transparent 255deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* HEADER ICON BORDER */
+
+.gmart-header-icon {
+  overflow: visible;
+}
+
+.gmart-header-icon::before {
+  z-index: 1;
+}
+
+.gmart-header-icon:hover::before,
+.gmart-nav-link:hover::before {
+  opacity: 1;
+  animation: gmart-border-round 2s linear infinite;
+}
+
+/* KEEP ICONS ABOVE THE ANIMATED BORDER */
+
+.gmart-header-icon > * {
+  position: relative;
+  z-index: 2;
+}
+
+.gmart-header-icon:focus-visible {
+  outline: none;
+}
+
+.gmart-header-icon:focus-visible::before {
+  opacity: 1;
+  animation: gmart-border-round 2s linear infinite;
+}
+
+/* FLOATING MENU */
+
+.gmart-floating-menu {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.gmart-floating-menu::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--gmart-angle),
+    transparent 0deg,
+    transparent 105deg,
+    #ef4444 145deg,
+    #ff7777 180deg,
+    #ef4444 215deg,
+    transparent 255deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gmart-floating-menu:hover::before,
+.gmart-floating-menu:focus-visible::before {
+  opacity: 1;
+  animation: gmart-border-round 2s linear infinite;
+}
+
+.gmart-floating-menu > * {
+  position: relative;
+  z-index: 2;
+}
+
       `}</style>
 
       {/* HEADER */}
 
-      <header className="relative z-40 bg-[#101B2D] text-white shadow-md">
+      <header className="relative z-40 border-b border-neutral-200 bg-white text-neutral-900 shadow-sm dark:border-[#222222] dark:bg-black dark:text-white">
         <nav className="mx-auto max-w-7xl px-2 py-3 sm:px-8 sm:py-4">
 
           {/* TOP ROW */}
@@ -1006,13 +1073,13 @@ function CustomerLayout() {
                 type="button"
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Open customer sidebar"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D6B875]/40 bg-[#1C2B42] transition hover:bg-[#2b3b54] sm:h-10 sm:w-10"
+                className="gmart-header-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neutral-300 bg-neutral-100 transition hover:bg-neutral-200 dark:border-[#333333] dark:bg-[#1A1A1A] dark:hover:bg-[#333333] sm:h-10 sm:w-10"
               >
                 <span className="sm:hidden">
-                  <Menu size={19} className="text-[#D6B875]" />
+                  <Menu size={19} className="text-neutral-700 dark:text-neutral-200" />
                 </span>
                 <span className="hidden sm:block">
-                  <Menu size={23} className="text-[#D6B875]" />
+                  <Menu size={23} className="text-neutral-700 dark:text-neutral-200" />
                 </span>
               </button>
 
@@ -1039,7 +1106,7 @@ function CustomerLayout() {
                 }}
                 aria-label="Open product search"
                 title="Search products"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1C2B42] transition hover:bg-[#D6B875] hover:text-[#101B2D] sm:hidden"
+                className="gmart-header-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-100 transition dark:border-[#333333] dark:bg-[#1A1A1A] hover:bg-neutral-200 hover:text-black dark:hover:bg-white dark:hover:text-black sm:hidden"
               >
                 {searchOpen ? <X size={17} /> : <Search size={17} />}
               </button>
@@ -1056,7 +1123,7 @@ function CustomerLayout() {
                     }}
                     aria-label="Open product search"
                     title="Search products"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1C2B42] transition hover:bg-[#D6B875] hover:text-[#101B2D]"
+                    className="gmart-header-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-100 transition dark:border-[#333333] dark:bg-[#1A1A1A] hover:bg-neutral-200 hover:text-black dark:hover:bg-white dark:hover:text-black"
                   >
                     <Search size={20} />
                   </button>
@@ -1084,7 +1151,7 @@ function CustomerLayout() {
                       }}
                       placeholder="Search products..."
                       aria-label="Search products"
-                      className="h-10 w-full rounded-lg border border-[#D6B875]/50 bg-white px-3 pr-9 text-sm text-[#101B2D] outline-none focus:border-[#D6B875] focus:ring-2 focus:ring-[#D6B875]/30"
+                      className="h-10 w-full rounded-lg border border-neutral-300 dark:border-[#444444] bg-white px-3 pr-9 text-sm text-neutral-900 dark:bg-[#111111] dark:text-white outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-300 dark:focus:border-neutral-300 dark:focus:ring-neutral-700"
                     />
 
                     <button
@@ -1103,7 +1170,7 @@ function CustomerLayout() {
                     {searchFocused && (
                       <div
                         style={searchDropdownStyle}
-                        className="z-[100] max-h-80 overflow-x-hidden overflow-y-auto rounded-xl border border-gray-200 bg-white py-2 text-[#101B2D] shadow-2xl"
+                        className="z-[100] max-h-80 overflow-x-hidden overflow-y-auto rounded-xl border border-neutral-200 bg-white py-2 text-neutral-900 dark:border-[#333333] dark:bg-[#111111] dark:text-white shadow-2xl"
                       >
                         {!searchQuery.trim() ? (
                           <>
@@ -1134,7 +1201,7 @@ function CustomerLayout() {
                                   type="button"
                                   onMouseDown={(event) => event.preventDefault()}
                                   onClick={() => handleRecentSearch(item)}
-                                  className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-[#F7F5EF]"
+                                  className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-neutral-100 dark:hover:bg-[#222222]"
                                 >
                                   <Clock3 size={16} />
                                   {item}
@@ -1159,7 +1226,7 @@ function CustomerLayout() {
                                   type="button"
                                   onMouseDown={(event) => event.preventDefault()}
                                   onClick={() => handleProductSearch(product)}
-                                  className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-[#F7F5EF]"
+                                  className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-neutral-100 dark:hover:bg-[#222222]"
                                 >
                                   <span className="min-w-0">
                                     <span className="block truncate text-sm font-semibold">
@@ -1170,7 +1237,7 @@ function CustomerLayout() {
                                     </span>
                                   </span>
 
-                                  <span className="shrink-0 text-sm font-bold text-[#8A6D25]">
+                                  <span className="shrink-0 text-sm font-bold text-neutral-800 dark:text-neutral-200">
                                     ₹{Number(product.discounted_price || product.price).toFixed(2)}
                                   </span>
                                 </button>
@@ -1194,7 +1261,7 @@ function CustomerLayout() {
                 to="/offers"
                 aria-label="Offers and deals"
                 title="Offers & Deals"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1C2B42] transition hover:bg-[#D6B875] hover:text-[#101B2D] sm:h-10 sm:w-10"
+                className="gmart-header-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-100 transition dark:border-[#333333] dark:bg-[#1A1A1A] hover:bg-neutral-200 hover:text-black dark:hover:bg-white dark:hover:text-black sm:h-10 sm:w-10"
               >
                 <Tag size={17} className="sm:hidden" />
                 <Tag size={20} className="hidden sm:block" />
@@ -1216,13 +1283,13 @@ function CustomerLayout() {
                     aria-label={`Notifications, ${unreadCount} unread`}
                     aria-expanded={notificationOpen}
                     title="Notifications"
-                    className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1C2B42] transition hover:bg-[#D6B875] hover:text-[#101B2D] sm:h-10 sm:w-10"
+                    className="gmart-header-icon relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-100 transition dark:border-[#333333] dark:bg-[#1A1A1A] hover:bg-neutral-200 hover:text-black dark:hover:bg-white dark:hover:text-black sm:h-10 sm:w-10"
                   >
                     <Bell size={17} className="sm:hidden" />
                     <Bell size={20} className="hidden sm:block" />
 
                     {unreadCount > 0 && (
-                      <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white ring-2 ring-[#101B2D] sm:h-5 sm:min-w-5 sm:text-[10px]">
+                      <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white ring-2 ring-white dark:ring-black sm:h-5 sm:min-w-5 sm:text-[10px]">
                         {unreadCount > 99 ? "99+" : unreadCount}
                       </span>
                     )}
@@ -1239,9 +1306,9 @@ function CustomerLayout() {
 
                       <div
                         style={notificationDropdownStyle}
-                        className="z-[100] max-h-[min(420px,70vh)] overflow-hidden rounded-xl border border-gray-200 bg-white text-[#101B2D] shadow-2xl"
+                        className="z-[100] max-h-[min(420px,70vh)] overflow-hidden rounded-xl border border-neutral-200 bg-white text-neutral-900 dark:border-[#333333] dark:bg-[#111111] dark:text-white shadow-2xl"
                       >
-                        <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+                        <div className="flex items-center justify-between border-b border-neutral-200 dark:border-[#333333] px-4 py-3">
                           <div>
                             <h3 className="font-bold">Notifications</h3>
                             <p className="text-xs text-gray-500">
@@ -1253,7 +1320,7 @@ function CustomerLayout() {
                             type="button"
                             onClick={() => loadNotifications(true)}
                             title="Refresh notifications"
-                            className="rounded-lg px-2 py-1 text-gray-500 transition hover:bg-gray-100 hover:text-[#8A6D25]"
+                            className="rounded-lg px-2 py-1 text-gray-500 transition hover:bg-gray-100 hover:text-neutral-800 dark:text-neutral-200"
                           >
                             <RefreshCw size={17} />
                           </button>
@@ -1270,7 +1337,7 @@ function CustomerLayout() {
                               <button
                                 type="button"
                                 onClick={() => loadNotifications(true)}
-                                className="mt-2 block w-full font-semibold text-[#8A6D25]"
+                                className="mt-2 block w-full font-semibold text-neutral-800 dark:text-neutral-200"
                               >
                                 Try again
                               </button>
@@ -1289,11 +1356,11 @@ function CustomerLayout() {
                                 key={notification.id}
                                 type="button"
                                 onClick={() => handleNotificationClick(notification)}
-                                className={`flex w-full gap-3 border-b border-gray-100 px-4 py-3 text-left transition hover:bg-[#F7F5EF] ${
+                                className={`flex w-full gap-3 border-b border-neutral-200 dark:border-[#333333] px-4 py-3 text-left transition hover:bg-neutral-100 dark:hover:bg-[#222222] ${
                                   !notification.is_read ? "bg-amber-50/70" : ""
                                 }`}
                               >
-                                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D6B875]/20">
+                                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-700 dark:bg-neutral-200/20">
                                   {notification.notification_type?.toLowerCase().includes("payment") ? (
                                     <CreditCard size={18} />
                                   ) : notification.notification_type?.toLowerCase().includes("order") ? (
@@ -1329,7 +1396,7 @@ function CustomerLayout() {
                         <Link
                           to="/my-notifications"
                           onClick={() => setNotificationOpen(false)}
-                          className="block border-t border-gray-100 bg-[#F7F5EF] px-4 py-3 text-center text-sm font-bold text-[#8A6D25] transition hover:bg-[#D6B875]/20"
+                          className="block border-t border-neutral-200 dark:border-[#333333] bg-neutral-100 dark:bg-[#222222] px-4 py-3 text-center text-sm font-bold text-neutral-800 dark:text-neutral-200 transition hover:bg-neutral-700 dark:bg-neutral-200/20"
                         >
                           View all notifications →
                         </Link>
@@ -1338,47 +1405,39 @@ function CustomerLayout() {
                   )}
                 </div>
               )}
-              
-                            {/* THEME TOGGLE */}
+
+              {/* LIGHT / DARK THEME TOGGLE */}
 
               <button
                 type="button"
-                onClick={toggleTheme}
-                aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-                title={isDark ? "Light mode" : "Dark mode"}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1C2B42] transition hover:bg-[#D6B875] hover:text-[#101B2D] sm:h-10 sm:w-10"
+                onClick={() => setPreference(theme === "dark" ? "light" : "dark")}
+                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+                title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+                className="gmart-header-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-100 text-neutral-800 transition hover:bg-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-400 dark:border-[#333333] dark:bg-[#1A1A1A] dark:text-white dark:hover:bg-[#2A2A2A] dark:focus:ring-neutral-600 sm:h-10 sm:w-10"
               >
-                {isDark ? (
-                  <>
-                    <Sun size={17} className="sm:hidden" />
-                    <Sun size={20} className="hidden sm:block" />
-                  </>
-                ) : (
-                  <>
-                    <Moon size={17} className="sm:hidden" />
-                    <Moon size={20} className="hidden sm:block" />
-                  </>
-                )}
+                {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
               </button>
 
               {/* CART */}
 
-              <Link
-                to="/cart"
-                data-cart-target="header"
-                aria-label={`Shopping cart, ${cartCount} items`}
-                title="Shopping Cart"
-                className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1C2B42] transition hover:bg-[#D6B875] hover:text-[#101B2D] sm:h-10 sm:w-10"
-              >
-                <ShoppingCart size={17} className="sm:hidden" />
-                <ShoppingCart size={20} className="hidden sm:block" />
+{/* CART */}
 
-                {cartCount > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white sm:h-5 sm:min-w-5 sm:text-[10px]">
-                    {cartCount > 99 ? "99+" : cartCount}
-                  </span>
-                )}
-              </Link>
+<Link
+  to="/cart"
+  data-cart-target="header"
+  aria-label={`Shopping cart, ${cartCount} items`}
+  title="Shopping Cart"
+  className="gmart-header-icon relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-100 transition dark:border-[#333333] dark:bg-[#1A1A1A] hover:bg-neutral-200 hover:text-black dark:hover:bg-white dark:hover:text-black sm:h-10 sm:w-10"
+>
+  <ShoppingCart size={17} className="sm:hidden" />
+  <ShoppingCart size={20} className="hidden sm:block" />
+
+  {cartCount > 0 && (
+    <span className="absolute -right-2 -top-2 z-10 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold leading-none text-white shadow-sm">
+      {cartCount > 99 ? "99+" : cartCount}
+    </span>
+  )}
+</Link>
 
               {/* PROFILE */}
 
@@ -1386,7 +1445,7 @@ function CustomerLayout() {
                 to={user ? "/my-profile" : "/login"}
                 aria-label="My Profile"
                 title="My Profile"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1C2B42] transition hover:bg-[#D6B875] hover:text-[#101B2D] sm:h-10 sm:w-10"
+                className="gmart-header-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-100 transition dark:border-[#333333] dark:bg-[#1A1A1A] hover:bg-neutral-200 hover:text-black dark:hover:bg-white dark:hover:text-black sm:h-10 sm:w-10"
               >
                 <UserRound size={17} className="sm:hidden" />
                 <UserRound size={20} className="hidden sm:block" />
@@ -1420,7 +1479,7 @@ function CustomerLayout() {
                 }}
                 placeholder="Search products..."
                 aria-label="Search products"
-                className="h-11 w-full rounded-lg border border-[#D6B875]/50 bg-white px-4 pr-11 text-sm text-[#101B2D] outline-none focus:border-[#D6B875] focus:ring-2 focus:ring-[#D6B875]/30"
+                className="h-11 w-full rounded-lg border border-neutral-300 dark:border-[#444444] bg-white px-4 pr-11 text-sm text-neutral-900 dark:bg-[#111111] dark:text-white outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-300 dark:focus:border-neutral-300 dark:focus:ring-neutral-700"
               />
 
               <button
@@ -1439,7 +1498,7 @@ function CustomerLayout() {
               {searchFocused && (
                 <div
                   style={searchDropdownStyle}
-                  className="z-[100] max-h-80 overflow-x-hidden overflow-y-auto rounded-xl border border-gray-200 bg-white py-2 text-[#101B2D] shadow-2xl"
+                  className="z-[100] max-h-80 overflow-x-hidden overflow-y-auto rounded-xl border border-neutral-200 bg-white py-2 text-neutral-900 dark:border-[#333333] dark:bg-[#111111] dark:text-white shadow-2xl"
                 >
                   {!searchQuery.trim() ? (
                     <>
@@ -1470,7 +1529,7 @@ function CustomerLayout() {
                             type="button"
                             onMouseDown={(event) => event.preventDefault()}
                             onClick={() => handleRecentSearch(item)}
-                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-[#F7F5EF]"
+                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-neutral-100 dark:hover:bg-[#222222]"
                           >
                             <Clock3 size={16} />
                             {item}
@@ -1495,7 +1554,7 @@ function CustomerLayout() {
                             type="button"
                             onMouseDown={(event) => event.preventDefault()}
                             onClick={() => handleProductSearch(product)}
-                            className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-[#F7F5EF]"
+                            className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-neutral-100 dark:hover:bg-[#222222]"
                           >
                             <span className="min-w-0">
                               <span className="block truncate text-sm font-semibold">
@@ -1506,7 +1565,7 @@ function CustomerLayout() {
                               </span>
                             </span>
 
-                            <span className="shrink-0 text-sm font-bold text-[#8A6D25]">
+                            <span className="shrink-0 text-sm font-bold text-neutral-800 dark:text-neutral-200">
                               ₹{Number(product.discounted_price || product.price).toFixed(2)}
                             </span>
                           </button>
@@ -1523,31 +1582,29 @@ function CustomerLayout() {
             </div>
           )}
 
-          {/* SECOND ROW NAVIGATION - ALWAYS LEFT ALIGNED */}
+          {/* SECOND ROW NAVIGATION */}
 
-          <div className="mt-3 flex w-full items-center justify-start gap-5 overflow-x-auto whitespace-nowrap border-t border-white/10 pt-3 text-xs font-medium sm:gap-7 sm:text-sm">
-            <Link to="/#home" className="shrink-0 transition hover:text-[#D6B875]">
+          <div className="mt-3 flex w-full items-center justify-start gap-3 overflow-x-auto whitespace-nowrap border-t border-neutral-200 dark:border-white/10 pt-3 text-xs font-medium sm:gap-5 sm:text-sm">
+            <Link to="/#home" className="gmart-nav-link shrink-0">
               Home
             </Link>
 
-            <Link to="/#categories" className="shrink-0 transition hover:text-[#D6B875]">
+            <Link to="/#categories" className="gmart-nav-link shrink-0">
               Categories
             </Link>
 
-            <Link to="/#products" className="shrink-0 transition hover:text-[#D6B875]">
+            <Link to="/#products" className="gmart-nav-link shrink-0">
               Products
             </Link>
 
-            <Link to="/offers" className="shrink-0 transition hover:text-[#D6B875]">
+            <Link to="/offers" className="gmart-nav-link shrink-0">
               Offers
             </Link>
           </div>
-
         </nav>
       </header>
 
-
-    <Outlet />
+      <Outlet />
 
       {/* FLYING GOLD SPARKLE */}
 
@@ -1555,7 +1612,7 @@ function CustomerLayout() {
         <div
           key={sparkle.id}
           onAnimationEnd={handleSparkleAnimationEnd}
-          className="gmart-sparkle-flight pointer-events-none fixed z-[120] flex h-4 w-4 items-center justify-center rounded-full bg-[#D6B875] text-[11px] text-[#101B2D] shadow-[0_0_16px_5px_rgba(100,200,120,0.55)]"
+          className="gmart-sparkle-flight pointer-events-none fixed z-[120] flex h-4 w-4 items-center justify-center rounded-full bg-neutral-900 dark:bg-white text-[11px] text-white dark:text-black shadow-[0_0_16px_5px_rgba(100,200,120,0.55)]"
           style={
             {
               left: sparkle.startX - 8,
@@ -1574,30 +1631,30 @@ function CustomerLayout() {
       {toast && (
         <div
           key={toast.id}
-          className="gmart-toast-in fixed right-4 top-5 z-[110] w-[calc(100%-2rem)] max-w-sm overflow-hidden rounded-xl border border-[#D6B875]/40 bg-[#101B2D] text-white shadow-2xl sm:right-6"
+          className="gmart-toast-in fixed right-4 top-5 z-[110] w-[calc(100%-2rem)] max-w-sm overflow-hidden rounded-xl border border-neutral-200 bg-white text-neutral-900 shadow-2xl dark:border-[#333333] dark:bg-[#111111] dark:text-white sm:right-6"
         >
           <div className="flex items-start gap-3 p-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-xl text-[#D6B875]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-xl text-emerald-700 dark:text-emerald-400">
               ✓
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="font-bold text-[#D6B875]">
+              <p className="font-bold text-emerald-700 dark:text-emerald-400">
                 Added to cart successfully!
               </p>
 
-              <p className="mt-1 truncate text-sm text-white">
+              <p className="mt-1 truncate text-sm text-neutral-900 dark:text-white">
                 {toast.productName}
               </p>
 
-              <p className="mt-1 text-xs text-gray-300">
+              <p className="mt-1 text-xs text-neutral-600 dark:text-gray-300">
                 {toast.message}
               </p>
 
               <Link
                 to="/cart"
                 onClick={() => setToast(null)}
-                className="mt-3 inline-block text-sm font-bold text-[#D6B875] transition hover:text-white"
+                className="mt-3 inline-block text-sm font-bold text-neutral-800 transition hover:text-black dark:text-neutral-200 dark:hover:text-white"
               >
                 View Cart →
               </Link>
@@ -1607,14 +1664,14 @@ function CustomerLayout() {
               type="button"
               onClick={() => setToast(null)}
               aria-label="Close notification"
-              className="text-gray-400 transition hover:text-white"
+              className="text-neutral-500 transition hover:text-black dark:text-gray-400 dark:hover:text-white"
             >
               <X size={16} />
             </button>
           </div>
 
-          <div className="h-1 w-full bg-[#1C2B42]">
-            <div className="h-full origin-left animate-[gmart-toast-progress_3s_linear_forwards] bg-[#D6B875]" />
+          <div className="h-1 w-full bg-neutral-100 dark:bg-[#1A1A1A]">
+            <div className="h-full origin-left animate-[gmart-toast-progress_3s_linear_forwards] bg-neutral-700 dark:bg-neutral-200" />
           </div>
         </div>
       )}
@@ -1625,7 +1682,7 @@ function CustomerLayout() {
         type="button"
         onClick={() => setSidebarOpen(true)}
         aria-label="Open customer sidebar"
-        className={`fixed left-4 top-4 z-[60] flex h-12 w-12 items-center justify-center rounded-xl border border-[#D6B875]/40 bg-[#101B2D] shadow-xl transition-all duration-300 ease-out hover:scale-105 hover:bg-[#1C2B42] ${
+        className={`gmart-animated-border fixed left-4 top-4 z-[60] flex h-12 w-12 items-center justify-center rounded-xl border border-neutral-300 bg-white text-neutral-900 shadow-xl transition-all duration-300 ease-out hover:scale-105 hover:bg-neutral-100 dark:border-[#333333] dark:bg-[#111111] dark:text-white dark:hover:bg-[#222222] ${
           showFloatingMenu && !sidebarOpen
             ? "translate-y-0 scale-100 opacity-100"
             : "pointer-events-none -translate-y-5 scale-75 opacity-0"
@@ -1657,4 +1714,3 @@ function CustomerLayout() {
 }
 
 export default CustomerLayout;
-  
